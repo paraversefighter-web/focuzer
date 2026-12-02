@@ -1,0 +1,6 @@
+{
+  "name": "Study Focus Timer",
+  "description": "A minimal, distraction-free study focus timer featuring AI mood check-in focus tips, AI session debrief with weekly work auto-summaries, smart difficulty prediction, 30-day Focus DNA generative biometric patterns & graphs, 7-day time capsules, detachable floating mini window, 3D mechanical flip clock, real-time co-focus study rooms, weekly friends leaderboard, and ambient soundscapes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

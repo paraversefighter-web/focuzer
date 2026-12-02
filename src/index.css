@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.font-serif {
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.font-mono-numbers {
+  font-family: 'Space Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.font-flip {
+  font-family: 'Oswald', 'Bebas Neue', -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Mechanical split flap animations with authentic physics & micro-bounce */
+@keyframes realistic-flip-top {
+  0% {
+    transform: rotateX(0deg) translateZ(0.1px);
+  }
+  20% {
+    transform: rotateX(-16deg) translateZ(0.6px);
+  }
+  50% {
+    transform: rotateX(-50deg) translateZ(1.2px);
+  }
+  85% {
+    transform: rotateX(-84deg) translateZ(0.6px);
+  }
+  100% {
+    transform: rotateX(-90deg) translateZ(0px);
+  }
+}
+
+@keyframes realistic-flip-bottom {
+  0% {
+    transform: rotateX(90deg) translateZ(0.5px);
+  }
+  52% {
+    /* Kinetic slap impact at backstop */
+    transform: rotateX(0deg) translateZ(0px);
+  }
+  68% {
+    /* Micro-bounce forward: plastic flap rebounds */
+    transform: rotateX(-4.2deg) translateZ(0.9px);
+  }
+  82% {
+    /* Settling recoil backward */
+    transform: rotateX(1.8deg) translateZ(0.3px);
+  }
+  92% {
+    /* Minor damp vibration */
+    transform: rotateX(-0.6deg) translateZ(0.1px);
+  }
+  100% {
+    /* Perfectly flush resting position */
+    transform: rotateX(0deg) translateZ(0px);
+  }
+}
+
+/* Progressive shadow on falling top flap (darkens as it turns horizontal away from light) */
+@keyframes realistic-flip-shadow-in {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.18;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+/* Dynamic shadow on emerging bottom flap (clears rapidly as it drops into view) */
+@keyframes realistic-flip-shadow-out {
+  0% {
+    opacity: 0.88;
+  }
+  45% {
+    opacity: 0.18;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Specular reflection flash when bottom flap slaps flat and catches ambient light */
+@keyframes realistic-flip-sheen {
+  0%, 48% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  58% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 0.08;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Contact shadow on stationary bottom card cast by the falling top flap */
+@keyframes realistic-contact-shadow {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.5;
+  }
+  85%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-flip-top {
+  animation: realistic-flip-top 0.17s cubic-bezier(0.45, 0.05, 0.75, 0.25) forwards;
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-flip-bottom {
+  animation: realistic-flip-bottom 0.22s cubic-bezier(0.2, 0.8, 0.3, 1) 0.16s forwards;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-flip-shadow-in {
+  animation: realistic-flip-shadow-in 0.17s ease-in forwards;
+}
+
+.animate-flip-shadow-out {
+  animation: realistic-flip-shadow-out 0.22s ease-out 0.16s forwards;
+}
+
+.animate-flip-sheen {
+  animation: realistic-flip-sheen 0.22s ease-out 0.16s forwards;
+}
+
+.animate-contact-shadow {
+  animation: realistic-contact-shadow 0.22s ease-in-out forwards;
+}
+
+/* Custom smooth pulse for active focus state */
+@keyframes subtle-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.015);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: subtle-breathe 8s ease-in-out infinite;
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.35);
+}
